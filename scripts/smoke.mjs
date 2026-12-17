@@ -1,0 +1,30 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+const browser=await chromium.launch({channel:"chrome"});
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"no-preference"});
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.name));
+ const response=await page.goto("http://localhost:3000/");
+ assert.equal(response.status(),200);
+ assert.equal(await page.title(),"CARE | Personal care");
+ await page.waitForSelector(".draw");
+ assert.equal(await page.locator("mask path").count(),12);
+ assert.equal(await page.locator("mask circle").count(),11);
+ await page.waitForTimeout(800);
+ const capture=name=>page.screenshot({path:"docs/ui/"+name+".png"});
+ await capture("stroke-mobile");
+ await page.waitForSelector(".hold");
+ await capture("logo-mobile");
+ await page.waitForSelector(".ready");
+ await page.waitForTimeout(900);
+ await capture("login-mobile");
+ await page.reload();await page.waitForSelector(".ready",{timeout:4000});
+ await page.evaluate(()=>sessionStorage.removeItem("care-opening"));
+ await page.reload();await page.getByRole("button",{name:/Skip intro/}).click();
+ await page.waitForSelector(".ready",{timeout:2000});
+ await page.waitForTimeout(3700);
+ assert.equal(await page.locator(".ready").count(),1);
+ assert.deepEqual(errors,[]);
+ console.log("Opening, mobile logo, transition, refresh and skip passed");
+}finally{await browser.close()}

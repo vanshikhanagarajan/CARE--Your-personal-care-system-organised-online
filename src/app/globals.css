@@ -1,0 +1,63 @@
+@import "tailwindcss" source("../");
+@import "@fontsource/aboreto/latin-400.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/eb-garamond";
+
+
+:root{
+ --page:#f6f5ed;--surface:#fcfbf4;--raised:#fdfcf7;--glass:rgba(250,249,233,.77);
+ --ink:#173e2b;--secondary:#3f5345;--muted:#596256;--action:#123f2b;--alt:#e9ecdf;
+ --border:#c8cebd;--focus:#30593c;--selected:#dbe3d0;--hover:#e4e8d9;--disabled:#d8d5c7;
+ --success:#19532e;--warning:#704c17;--error:#872f20;--sage:#a1ad92;--linen:#e6ddd0;
+ --serif:"EB Garamond Variable",Georgia,serif;--sans:"Inter Variable",sans-serif;
+ --shadow:0 10px 32px #233f2810;--control:14px;--card:21px;--panel:26px;
+}
+@theme inline{--font-sans:var(--sans);--font-serif:var(--serif);--color-botanical:var(--ink);--color-paper:var(--page)}
+body{font:400 15px/1.55 var(--sans);background:var(--page);color:var(--ink)}
+svg.lucide{stroke-width:1.6;flex:none}
+button,a,summary{cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+button,.mast a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;min-height:44px;border-radius:var(--control);padding:10px 16px}
+button:hover,.mast nav a:hover{background:var(--hover)}
+button.primary{background:var(--action);color:#fcfbed;border:1px solid transparent;padding-inline:22px}
+button.primary:hover{background:#29543a;box-shadow:var(--shadow)}
+:disabled:is(button,input,textarea,select){background:var(--disabled);color:#51594d;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+fieldset,label{min-width:0}
+label{display:block;font-size:14px;font-weight:500}
+input,textarea,select{font:400 16px/1.45 var(--sans);display:block;width:100%;min-width:0;max-width:100%;border-radius:var(--control);background:var(--surface);border:1px solid #959f8e;color:var(--ink);padding:11px 14px;margin-top:6px}
+input:read-only{background:var(--alt)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+[role=alert]{color:var(--error)}
+[role=status]:not(:empty){font-size:14px;font-weight:500;color:var(--secondary);margin-block:14px}
+.opening{min-height:100svh;display:grid;place-items:center;padding:24px 16px;isolation:isolate;background:#969e7a}
+.water,.water:after,.water canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.water{z-index:-1;background:#86906c url(/water.webp) center/cover;animation:arrive .8s both}
+.water canvas{opacity:0;transition:opacity .7s}
+.water:after{content:"";background:radial-gradient(ellipse closest-side,#fffbe5dc,#f9f2c78a 56%,transparent 120%),linear-gradient(130deg,#a3b49540,#c5aa6512);transition:opacity .8s}
+.ready .water:after{opacity:.34}
+.glass{position:relative;width:min(100%,438px);padding:32px clamp(23px,5vw,42px) 25px;text-align:center;border-radius:30px;transition:background .75s,border-color .75s,box-shadow .75s,backdrop-filter .75s;border:1px solid transparent}
+.ready .glass{background:var(--glass);backdrop-filter:blur(23px);border-color:#fffff1cf;box-shadow:0 22px 85px #1e2d1f40,inset 0 1px 1px #fff9}
+.identity{position:absolute;left:50%;top:50%;width:min(52vw,310px,50vh);transform:translate(-50%,-50%);transition:width .7s,top .7s,transform .7s}
+.brand{display:block;width:100%;overflow:visible}
+.ready .identity{width:97px;top:30px;transform:translate(-50%,0)}
+.start .identity{opacity:0}
+.credentials{padding-top:112px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s .25s,transform .5s .25s}
+.ready .credentials{opacity:1;visibility:visible;transform:none}
+.credentials h1{font:400 38px/1.15 var(--serif);margin-bottom:20px}
+.credentials form{text-align:left}
+.credentials input{background:#fffef4b3;border-color:#78856e}
+.secret{position:relative}.secret input{padding-right:50px}
+.secret button{position:absolute;right:3px;bottom:2px;padding:12px}
+.secret svg{width:20px;height:20px}
+.credentials .primary{min-height:49px;margin:8px 0}
+.credentials>button{margin:0;padding:8px 11px;text-underline-offset:4px;font-size:13px}
+.skip{position:absolute;right:5vw;bottom:5vh;background:#f8f6e9cb;border-radius:40px}
+.letters{animation:clarify 1.3s 2.3s both}
+@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bloom{from{transform:scale(.01)}to{transform:scale(1)}}
+@keyframes clarify{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .water canvas{display:none}
+}
